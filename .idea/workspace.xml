@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
   <component name="ChangeListManager">
     <list default="true" id="055e5076-0930-4564-bb89-390604b8ba53" name="Changes" comment="">
       <change afterPath="$PROJECT_DIR$/.idea/AccsesGuard.iml" afterDir="false" />
@@ -14,10 +17,69 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 8,
-  "fromUser": false
-}]]></component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0008212588446368" />
+      <entry key="MS500" value="1.489785558547604" />
+      <entry key="S2" value="3.8337343984183945" />
+      <entry key="S5" value="6.814725195118207" />
+      <entry key="S10" value="9.354990600853235" />
+      <entry key="S30" value="12.737073442022323" />
+      <entry key="S60" value="14.355325702306285" />
+      <entry key="M2" value="15.49260892569922" />
+      <entry key="M5" value="16.34198515909093" />
+      <entry key="M10" value="16.66073203969504" />
+      <entry key="M15" value="16.771452594662374" />
+      <entry key="M30" value="16.884518878417367" />
+      <entry key="H1" value="16.94195318021677" />
+      <entry key="H2" value="16.97089946726311" />
+      <entry key="H4" value="16.985430382679617" />
+      <entry key="D1" value="16.997569036830228" />
+      <entry key="W1" value="16.999652653502885" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.9403003567739505" />
+      <entry key="MS500" value="1.4718587940215666" />
+      <entry key="S2" value="3.821817496666469" />
+      <entry key="S5" value="6.8054366156890405" />
+      <entry key="S10" value="9.348283237136746" />
+      <entry key="S30" value="12.733276008503454" />
+      <entry key="S60" value="14.352649497137524" />
+      <entry key="M2" value="15.490910310745274" />
+      <entry key="M5" value="16.341182509911178" />
+      <entry key="M10" value="16.660306134930938" />
+      <entry key="M15" value="16.771162852221735" />
+      <entry key="M30" value="16.884371013589654" />
+      <entry key="H1" value="16.941878481942666" />
+      <entry key="H2" value="16.97086192443727" />
+      <entry key="H4" value="16.9854115625639" />
+      <entry key="D1" value="16.99756589335606" />
+      <entry key="W1" value="16.999652204268592" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 8,
+  &quot;fromUser&quot;: false
+}</component>
   <component name="ProjectId" id="3NLUlwmRCHRRNC4TZbyXwxPSyIQ" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -30,6 +92,12 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "git-widget-placeholder": "main",
+    "last_opened_file_path": "/home/leon/dev/AccsesGuard/backend",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
     "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
   }
 }]]></component>
@@ -49,5 +117,8 @@
       <updated>1797025995886</updated>
     </task>
     <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
   </component>
 </project>
