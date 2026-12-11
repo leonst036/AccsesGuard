@@ -1,6 +1,11 @@
-from flask import Flask, send_from_directory, jsonify
+from flask import Flask, send_from_directory
+from routes.login import login_bp
 
 app = Flask(__name__)
+
+# Register routes from other files
+app.register_blueprint(login_bp)
+
 @app.route('/')
 def home():
     return send_from_directory('../frontend/index', 'index.html')
@@ -13,14 +18,5 @@ def send_global_css():
 def send_checkLogin_js():
     return send_from_directory('../frontend/global/js', 'checkLogin.js')
 
-@app.route('/api/auth/login', methods=['POST'])
-def login():    # TODO: Implement acctual login logic!!
-    username = 'admin'
-    password = '123'
-    return jsonify({
-        "username": username,
-        "password": password
-    }), 200
-
 if __name__ == '__main__':
-    app.run(debug=True) # TODO: Change this in production
+    app.run(debug=True)  # TODO: Change this in production
