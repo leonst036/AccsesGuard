@@ -5,15 +5,18 @@ async function login() {
     const handleLogin = async (event) => {
         event.preventDefault();
 
-        const username = document.getElementById("Email-input").value;
+        const email = document.getElementById("Email-input").value;
         const password = document.getElementById("Password-input").value;
-        const params = new URLSearchParams({ username, password });
 
         submitButton.disabled = true;
 
         try {
-            const response = await fetch(`/api/auth/login?${params.toString()}`, {
+            const response = await fetch("/api/auth/login", {
                 method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ email, password }),
             });
             const result = await response.json();
 

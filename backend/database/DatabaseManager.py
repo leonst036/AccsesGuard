@@ -1,14 +1,17 @@
 from pymongo import MongoClient
-from pymongo.errors import ConnectionFailure, ServerSelectionTimeoutError, PyMongoError
+from pymongo.errors import ConnectionFailure, ServerSelectionTimeoutError
 import os
 from dotenv import load_dotenv
-from datetime import datetime, timezone
 
 load_dotenv()
 
 class DatabaseManager:
-    def __init__(self, db_name: str = "app_db"):
-        self.uri = os.getenv("MONGO_URI") or "mongodb://localhost:27017"
+    def __init__(self, db_name: str = "AcCsesGuard"):
+        self.uri = (
+            os.getenv("MONGO_URI")
+            or os.getenv("MONGODB_URI")
+            or "mongodb://localhost:27017"
+        )
         self.db_name = db_name
         self.client: MongoClient | None = None
         self.db = None
@@ -25,19 +28,10 @@ class DatabaseManager:
             print(f"MongoDB connection failed: {e}")
             raise
 
-    def insert_login(self, jwt_token: str):
+    def find_user_by_email(self, email: str):
         if self.db is None:
             raise ConnectionFailure("MongoDB connection failed")
-        try:
-            document = {
-                'token': jwt_token,
-                'created_at': datetime.now(timezone.utc).isoformat(),
-            }
-            result = self.db.users.insert_one(document)
-            return str(result.inserted_id)
-        except PyMongoError as e:
-            print(e)
-            return None
+        return self.db.users.find_one({"email": email})
 
     def close(self):
         if self.client:
