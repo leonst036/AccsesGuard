@@ -6,6 +6,8 @@ import jwt
 import dotenv
 import bcrypt
 
+from main import public
+
 login_bp = Blueprint('login', __name__)
 
 
@@ -23,6 +25,7 @@ def _bearer_token():
 
 
 @login_bp.route('/login')
+@public
 def login_page():
     return send_from_directory('../frontend/login', 'login.html')
 
@@ -35,6 +38,7 @@ def login_page_js():
     return (send_from_directory('../frontend/login', 'login.js'))
 
 @login_bp.route('/api/auth/login', methods=['POST'])
+@public
 def login():
     data = request.get_json(silent=True)
     if not isinstance(data, dict):
@@ -90,6 +94,7 @@ def login():
 
 
 @login_bp.route('/api/auth/me', methods=['GET'])
+@public
 def current_user():
     token = _bearer_token()
     secret_key = _jwt_secret()
