@@ -1,12 +1,11 @@
 import os
 from datetime import datetime, timedelta, timezone
-from flask import Blueprint, current_app, jsonify, send_from_directory, request
+from flask import Blueprint, current_app, jsonify, make_response, send_from_directory, request
 import database.DatabaseManager
 import jwt
 import dotenv
 import bcrypt
-
-from main import public
+from auth.reqAuth import get_auth_token, public
 
 login_bp = Blueprint('login', __name__)
 
@@ -16,24 +15,18 @@ def _jwt_secret():
     return os.getenv('JWT_SECRET_KEY')
 
 
-def _bearer_token():
-    authorization = request.headers.get('Authorization', '')
-    scheme, _, token = authorization.partition(' ')
-    if scheme.lower() != 'bearer' or not token:
-        return None
-    return token
-
-
 @login_bp.route('/login')
 @public
 def login_page():
     return send_from_directory('../frontend/login', 'login.html')
 
 @login_bp.route('/login/login.css')
+@public
 def login_page_css():
     return send_from_directory('../frontend/login', 'login.css')
 
 @login_bp.route('/login/login.js')
+@public
 def login_page_js():
     return (send_from_directory('../frontend/login', 'login.js'))
 
@@ -90,13 +83,23 @@ def login():
         'iat': now,
         'exp': now + timedelta(hours=1),
     }, secret_key, algorithm='HS256')
-    return jsonify({'token': token}), 200
+    response = make_response(jsonify({'token': token}), 200)
+    response.set_cookie(
+        'token',
+        token,
+        max_age=3600,
+        httponly=True,
+        secure=request.is_secure,
+        samesite='Lax',
+        path='/'
+    )
+    return response
 
 
 @login_bp.route('/api/auth/me', methods=['GET'])
 @public
 def current_user():
-    token = _bearer_token()
+    token = get_auth_token()
     secret_key = _jwt_secret()
     if not secret_key:
         current_app.logger.error('JWT_SECRET_KEY is not configured')
