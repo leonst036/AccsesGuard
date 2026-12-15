@@ -1,3 +1,20 @@
-async function checkHealthCheck(){
-    const response = await fetch("/api/health");
+async function HealthCheck(){
+    try {
+        const response = await fetch("/health");
+
+        if (!response.ok) {
+            throw new Error(response.statusText);
+        }
+
+        const data = await response.json();
+        if (data?.status === "ok") {
+            document.getElementById("OverallHealth").innerHTML = "AcCsesGuard   |   healthy"; // TODO: Make a prettier view for health
+        }
+    } catch (error) {
+        console.log(error.message);
+        return "Error while fetching health data";
+    }
 }
+
+HealthCheck();
+setInterval(() => {HealthCheck();}, 1000);
