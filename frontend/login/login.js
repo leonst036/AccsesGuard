@@ -26,9 +26,7 @@ async function login() {
             if (!result.token) {
                 throw new Error("Login failed: no authentication token returned");
             }
-
-            localStorage.setItem("token", result.token);
-            window.location.assign("/");
+            window.location.assign("/dashboard");
         } catch (error) {
             alert(error.message);
         } finally {
