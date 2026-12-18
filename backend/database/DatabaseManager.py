@@ -6,6 +6,9 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+# TODO: Add more error catching
+
+
 class DatabaseManager:
     def __init__(self, db_name: str = "AcCsesGuard"):
         self.uri = (
@@ -46,6 +49,15 @@ class DatabaseManager:
         service_ip = service["ServiceIp"]
         service_name = service["ServiceName"]
         return service_ip, service_name
+
+    def get_all_services(self):
+        if self.db is None:
+            raise ConnectionFailure("MongoDB connection failed")
+        try:
+            return self.db.services.find()
+        except (ConnectionFailure, ServerSelectionTimeoutError) as e:
+            print(f"MongoDB connection failed: {e}")
+            return False
 
     def close(self):
         if self.client:
