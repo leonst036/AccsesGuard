@@ -16,7 +16,6 @@ app.register_blueprint(dashboard_bp)
 app.register_blueprint(reqAuth_bp)
 
 
-
 @app.route('/')
 def home():
     return send_from_directory('../frontend/index', 'index.html')

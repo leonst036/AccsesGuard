@@ -9,6 +9,8 @@ async function HealthCheck(){
         const data = await response.json();
         if (data?.status === "ok") {
             document.getElementById("OverallHealth").innerHTML = "AcCsesGuard   |   healthy"; // TODO: Make a prettier view for health
+        } else {
+            document.getElementById("OverallHealth").innerHTML = "Not Healthy";
         }
     } catch (error) {
         console.log(error.message);

@@ -1,3 +1,4 @@
+from bson import ObjectId
 from pymongo import MongoClient
 from pymongo.errors import ConnectionFailure, ServerSelectionTimeoutError
 import os
@@ -32,6 +33,19 @@ class DatabaseManager:
         if self.db is None:
             raise ConnectionFailure("MongoDB connection failed")
         return self.db.users.find_one({"email": email})
+
+    def get_monitored_services_from_user(self, email: str):
+        if self.db is None:
+            raise ConnectionFailure("MongoDB connection failed")
+        return self.db.services.find_one({"email": email})
+
+    def get_service_information(self, service_id):
+        if self.db is None:
+            raise ConnectionFailure("MongoDB connection failed")
+        service = self.db.services.find_one({"ServiceID": service_id})
+        service_ip = service["ServiceIp"]
+        service_name = service["ServiceName"]
+        return service_ip, service_name
 
     def close(self):
         if self.client:
