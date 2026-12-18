@@ -11,6 +11,8 @@ Function login() got fixed by AI after some issues with the fetch.
 ### File: backend/database/DatabaseManager.py
 Some of the connection logic is writen by AI
 
+The function insert_ping_results is written by AI
+
 ### File: backend/docker-compose.yaml
 MongoExpress server has been added by AI
 

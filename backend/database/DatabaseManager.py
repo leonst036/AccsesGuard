@@ -1,6 +1,7 @@
 from bson import ObjectId
 from pymongo import MongoClient
 from pymongo.errors import ConnectionFailure, ServerSelectionTimeoutError
+from datetime import datetime, timezone
 import os
 from dotenv import load_dotenv
 
@@ -58,6 +59,19 @@ class DatabaseManager:
         except (ConnectionFailure, ServerSelectionTimeoutError) as e:
             print(f"MongoDB connection failed: {e}")
             return False
+
+    def insert_ping_results(self, results: dict[str, bool]) -> None:
+        if self.db is None:
+            raise ConnectionFailure("MongoDB connection failed")
+        if not results:
+            return
+
+        checked_at = datetime.now(timezone.utc)
+        documents = [
+            {"ServiceID": service_id, "PingResult": success, "CheckedAt": checked_at}
+            for service_id, success in results.items()
+        ]
+        self.db.ping_results.insert_many(documents)
 
     def close(self):
         if self.client:
