@@ -1,3 +1,5 @@
+const checkIntercal = 5000
+
 async function HealthCheck(){
     try {
         const response = await fetch("/health");
@@ -19,4 +21,4 @@ async function HealthCheck(){
 }
 
 HealthCheck();
-setInterval(() => {HealthCheck();}, 1000);
+setInterval(() => {HealthCheck();}, checkIntercal);

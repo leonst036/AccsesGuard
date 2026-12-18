@@ -2,6 +2,7 @@ import os
 from flask import Flask, send_from_directory, jsonify
 from routes.login import login_bp
 from routes.dashboard import dashboard_bp
+from routes.health import health_bp
 from auth.reqAuth import reqAuth_bp, public
 import dotenv
 
@@ -14,15 +15,12 @@ app = Flask(__name__)
 app.register_blueprint(login_bp)
 app.register_blueprint(dashboard_bp)
 app.register_blueprint(reqAuth_bp)
+app.register_blueprint(health_bp)
 
 
 @app.route('/')
 def home():
     return send_from_directory('../frontend/index', 'index.html')
-
-@app.route('/health')
-def health():
-    return jsonify({'status': 'ok'})
 
 @app.route('/global/css/global.css')
 @public
